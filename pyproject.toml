@@ -1,0 +1,16 @@
+[project]
+name = "bootdev-llmaggent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "argparse>=1.4.0",
+    "google-genai==1.12.1",
+    "python-dotenv==1.1.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "bootdev-LLMAggent",
+]
