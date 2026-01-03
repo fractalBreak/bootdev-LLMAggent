@@ -1,0 +1,1 @@
+get_file_content_max_chars = 10000
