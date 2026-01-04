@@ -2,6 +2,10 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 import argparse
+from agent.prompts import system_prompt
+from config import model_name
+import types
+from agent.call_function import available_functions
 
 
 from google import genai
@@ -22,7 +26,9 @@ def main():
     
     messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
     response = client.models.generate_content(
-        model='gemini-2.5-flash', contents=messages
+        model=model_name, 
+        contents=messages, 
+        config=types.GenerateContentConfig(tools=[available_functions], system_instruction=system_prompt)
     )
     
     if args.verbose:
@@ -31,6 +37,9 @@ def main():
         print("Response tokens: " + str(response.usage_metadata.candidates_token_count))
     
     print(response.text)
+    for function_call in response.function_calls:
+        print(f"Calling function: {function_call.name}({function_call.args})")
+    
 
 
 if __name__ == "__main__":
