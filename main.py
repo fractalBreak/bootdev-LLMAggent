@@ -5,7 +5,7 @@ import argparse
 from agent.prompts import system_prompt
 from config import model_name
 import types
-from agent.call_function import available_functions
+from agent.call_function import available_functions, call_function
 
 
 from google import genai
@@ -39,6 +39,20 @@ def main():
     print(response.text)
     for function_call in response.function_calls:
         print(f"Calling function: {function_call.name}({function_call.args})")
+        function_result = call_function(function_call, verbose=args.verbose)
+        if not function_result.parts[0]:
+            raise Exception("No parts in parts list.")
+        function_response = function_result.parts[0].function_response
+        if not function_response:
+            raise Exception("No function response.")
+        if function_response.response:
+            print(f"Function response: {function_response.response}")
+        function_results = [function_result.parts[0]]
+        if args.verbose:
+            print(f"-> {function_result.parts[0].function_response.response}")        
+
+
+    
     
 
 
