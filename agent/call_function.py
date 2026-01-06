@@ -35,7 +35,7 @@ def call_function(function_call, verbose=False):
             ],
         )
     args = dict(function_call.args) if function_call.args else {}
-    args["working_directory"] = "./calculator"
+    args["working_directory"] = "../calculator"
     function_result = func(**args)
     return types.Content(
         role="tool",
